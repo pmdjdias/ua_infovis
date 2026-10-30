@@ -17,7 +17,7 @@ The json file will be used to visualize the polygons associated with the world c
 let projection = d3.geoMercator();
 ```
 
-The projections tranforms a `latitude,longitude` pair of points in the pixel coordinates display to the SVG element. Next we'll draw the polygons using the `path` element.
+The projections transforms a `latitude,longitude` pair of points in the pixel coordinates display to the SVG element. Next we'll draw the polygons using the `path` element.
 
 ``` javascript
 let path = d3.geoPath().projection(projection);
