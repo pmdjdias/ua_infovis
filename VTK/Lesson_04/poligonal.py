@@ -43,7 +43,7 @@ ren1.AddActor(cubeActor)
 # Change Background color
 ren1.SetBackground(1.0, 0.55, 0.41) 
 
-# render
+# render 
 renWin.Render()
 
 # Start of interaction

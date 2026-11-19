@@ -7,7 +7,7 @@
 # The program creates the cone, rotates it 360º and closes
 # The pipeline  source -> mapper -> actor -> renderer  is typical 
 # and can be found in most VTK programs
-
+  
 # Imports
 import vtk
 
