@@ -2,52 +2,48 @@
 #       						Poligonal.py
 ###############################################################################
 
-# Import all VTK modules
-from vtkmodules.all import *
+# Imports
+import vtk
 
-def main():
+# tetra
+coords = [[0,0,0], [1,0,0], [0.5,1,0], [0.5,0.5,1]]
+aTetra = [0,1,2,3]
 
-    # tetra
-    coords = [[0,0,0], [1,0,0], [0.5,1,0], [0.5,0.5,1]]
-    aTetra = [0,1,2,3]
-    
-    #################################
-	# VTKUnstructuredGrid Definition
-    Ugrid = vtkUnstructuredGrid()
-    points = vtkPoints()
-    
-    # Vertex  
-    for i in range(len(coords)):
-        points.InsertPoint(i,coords[i])
-    
-    # Cell
-    Ugrid.InsertNextCell(VTK_TETRA,4,aTetra)
-    
-    Ugrid.SetPoints(points)
-    
-    # Mapper and actor
-    UGriMapper = vtkDataSetMapper()
-    UGriMapper.SetInputData(Ugrid)
+#################################
+# VTKUnstructuredGrid Definition
+Ugrid = vtk.vtkUnstructuredGrid()
+points = vtk.vtkPoints()
 
-    UgridActor = vtkActor()
-    UgridActor.SetMapper(UGriMapper)
+# Vertex  
+for i in range(len(coords)):
+    points.InsertPoint(i,coords[i])
 
-    # Creation of renderer, render window, and interactor.
-    ren1 = vtkRenderer()
-    renWin = vtkRenderWindow()
-    renWin.AddRenderer(ren1)
+# Cell
+Ugrid.InsertNextCell(vtk.VTK_TETRA,4,aTetra)
 
-    iren = vtkRenderWindowInteractor()
-    iren.SetRenderWindow(renWin)
+Ugrid.SetPoints(points)
 
-    ren1.AddActor(UgridActor)
-    ren1.SetBackground(1.0, 0.55, 0.41) 
+# Mapper and actor
+UGriMapper = vtk.vtkDataSetMapper()
+UGriMapper.SetInputData(Ugrid)
 
-	# render
-    renWin.Render()
+UgridActor = vtk.vtkActor()
+UgridActor.SetMapper(UGriMapper)
 
-	# Start of interaction
-    iren.Start()
+# Creation of renderer, render window, and interactor.
+ren1 = vtk.vtkRenderer()
+renWin = vtk.vtkRenderWindow()
+renWin.AddRenderer(ren1)
 
-if __name__ == '__main__':
-    main()
+iren = vtk.vtkRenderWindowInteractor()
+iren.SetRenderWindow(renWin)
+
+ren1.AddActor(UgridActor)
+ren1.SetBackground(1.0, 0.55, 0.41) 
+
+# render
+renWin.Render()
+
+# Start of interaction
+iren.Start()
+
