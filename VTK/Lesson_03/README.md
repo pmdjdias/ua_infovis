@@ -24,7 +24,7 @@ Explore and try to understand what  the SetScaleFactor and SetVectorModeToUseNor
 Change modify the theta (SetThetaResolution) and Phi (SetPhiResolution) resolutions of the sphere. What do you observe?
 
 # Object picking
-Add a VtkPointPicker object to the interactor of the previous example to allow the selection of points of the model (use the setPicker method of the interactor). Associate a callback to this picker.
+Add a VtkPointPicker object to the interactor of the previous example to allow the selection of points of the model (use the setPicker method of the interactor). Associate a callback to this picker (see last section of Lesson 02).
 The Callback must show, in the command window, the coordinates of the selected point (use the GetPickPosition command of the vtkPointPicker object). 
 Note that the picking action is predefined in VTK with the P key.
 Finally add a sphere indicating the selected point. To do so, create an actor that represents the sphere, which will be passed to the callback and whose position will be updated according to the selected point (actor's SetPosition method).
