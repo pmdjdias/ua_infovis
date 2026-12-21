@@ -90,7 +90,7 @@ MyFilter.SetTransform(MyTransform)
 MyFilter.SetInput(plane.GetOutput())
 
 planeMapper = vtkPolyDataMapper()
-planeMapper.SetInput( MyFilter->GetOutput() )
+planeMapper.SetInput( MyFilter.GetOutput() )
 
 planeActor = vtkActor()
 planeActor.SetMapper( planeMapper )
