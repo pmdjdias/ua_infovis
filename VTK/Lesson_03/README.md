@@ -33,7 +33,7 @@ Note: You may use the VisibilityOn/VisibilityOff methods so that the sphere is o
 ``` html
 myPicker = vtkPointPicker()
 mo1 = vtkMyCallback(myPicker)
-myPicker.AddObserver(vtkCommand.EndPickEvent ,mo1)
+myPicker.AddObserver(vtk.vtkCommand.EndPickEvent,mo1)
 ...
 iren.SetPicker(myPicker)
 ```
@@ -57,7 +57,7 @@ mo1.tActor = textActor;
   
 myPicker = vtkPointPicker()
 	
-myPicker.AddObserver(vtkCommand::EndPickEvent ,mo1)
+myPicker.AddObserver(vtk.vtkCommand.EndPickEvent ,mo1)
 
 iren.SetPicker(myPicker);
 ```
